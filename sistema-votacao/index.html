@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Votação - Feira de Tecnologia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗳️ Feira de Tecnologia</h1>
+            <h2>Colégio Maluf</h2>
+            <p>Sistema de Avaliação dos Trabalhos</p>
+        </header>
+
+        <!-- TELA PRINCIPAL -->
+        <div id="tela-principal">
+            <!-- Botões para escolher modo -->
+            <div id="botoes-modo" class="botoes-modo">
+                <button class="modo-btn" onclick="modoConvidado()">🎯 Modo Convidado (Votar)</button>
+                <button class="modo-btn admin" onclick="solicitarSenhaAdmin()">👑 Modo Administrador</button>
+            </div>
+
+            <!-- MODAL DE SENHA -->
+            <div id="modal-senha" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h3>🔒 Acesso Administrador</h3>
+                    <input type="password" id="senha-admin-modal" placeholder="Digite a senha">
+                    <button onclick="verificarSenhaModal()">Entrar</button>
+                    <button onclick="fecharModal()" class="btn-cancelar">Cancelar</button>
+                    <div id="msg-erro-senha-modal" class="mensagem-erro"></div>
+                </div>
+            </div>
+
+            <!-- ÁREA DO ADMIN -->
+            <div id="area-admin" style="display: none;">
+                <div class="abas">
+                    <button class="aba-btn active" onclick="mostrarAbaAdmin('cadastro')">➕ Cadastrar</button>
+                    <button class="aba-btn" onclick="mostrarAbaAdmin('gerenciar')">📋 Gerenciar Trabalhos</button>
+                    <button class="aba-btn" onclick="mostrarAbaAdmin('votos')">🗳️ Gerenciar Votos</button>
+                    <button class="aba-btn" onclick="mostrarAbaAdmin('resultados')">🏆 Resultados</button>
+                    <button class="aba-btn" onclick="voltarModos()">🚪 Sair</button>
+                </div>
+
+                <!-- ABA CADASTRO -->
+                <div id="aba-admin-cadastro" class="aba active">
+                    <h3>Cadastrar Novo Trabalho</h3>
+                    <div class="form-group">
+                        <label>Nome do trabalho:</label>
+                        <input type="text" id="nome-trabalho" placeholder="Ex: Robô Seguidor de Linha">
+                    </div>
+                    <button class="btn-cadastrar" onclick="cadastrarTrabalho()">📌 Cadastrar</button>
+                    <div id="mensagem-cadastro" class="mensagem"></div>
+                </div>
+
+                <!-- ABA GERENCIAR TRABALHOS (COM EXCLUSÃO) -->
+                <div id="aba-admin-gerenciar" class="aba">
+                    <h3>📋 Gerenciar Trabalhos</h3>
+                    <div id="lista-gerenciar-trabalhos"></div>
+                    <button class="btn-danger" onclick="excluirTodosTrabalhos()" style="margin-top: 20px;">⚠️ EXCLUIR TODOS OS TRABALHOS</button>
+                </div>
+
+                <!-- ABA GERENCIAR VOTOS (COM EXCLUSÃO) -->
+                <div id="aba-admin-votos" class="aba">
+                    <h3>🗳️ Gerenciar Votos</h3>
+                    
+                    <div class="card">
+                        <h4>Excluir votos por avaliador</h4>
+                        <select id="select-avaliador">
+                            <option value="">-- Selecione um avaliador --</option>
+                        </select>
+                        <button class="btn-warning" onclick="excluirVotosPorAvaliador()">🗑️ Excluir votos deste avaliador</button>
+                    </div>
+
+                    <div class="card">
+                        <h4>Excluir votos por trabalho</h4>
+                        <select id="select-trabalho-voto">
+                            <option value="">-- Selecione um trabalho --</option>
+                        </select>
+                        <button class="btn-warning" onclick="excluirVotosPorTrabalho()">🗑️ Excluir votos deste trabalho</button>
+                    </div>
+
+                    <div class="card">
+                        <h4>Lista de todos os votos</h4>
+                        <div id="lista-todos-votos"></div>
+                    </div>
+
+                    <button class="btn-danger" onclick="excluirTodosVotos()">⚠️ EXCLUIR TODOS OS VOTOS</button>
+                </div>
+
+                <!-- ABA RESULTADOS -->
+                <div id="aba-admin-resultados" class="aba">
+                    <h3>🏆 Classificação Final</h3>
+                    <div id="resultados-container"></div>
+                    <button class="btn-atualizar" onclick="mostrarResultados()">🔄 Atualizar Resultados</button>
+                    <button class="btn-exportar" onclick="exportarExcel()">📊 Exportar para Excel</button>
+                </div>
+            </div>
+
+            <!-- ÁREA DO CONVIDADO -->
+            <div id="area-convidado" style="display: none;">
+                <div class="aba-convidado">
+                    <h3>📝 Avaliar Trabalho</h3>
+                    <div class="form-group">
+                        <label>Seu nome completo:</label>
+                        <input type="text" id="nome-avaliador" placeholder="Digite seu nome">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Escolha o trabalho:</label>
+                        <select id="trabalho-selecionado">
+                            <option value="">-- Selecione um trabalho --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nota para CRIATIVIDADE E INOVAÇÃO (0 a 10):</label>
+                        <input type="number" id="nota-dev" min="0" max="10" step="0.5">
+                        <div class="slider-container">
+                            <input type="range" id="slider-dev" min="0" max="10" step="0.5" value="5">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nota para CLAREZA E OBJETIVIDADE (0 a 10):</label>
+                        <input type="number" id="nota-ideia" min="0" max="10" step="0.5">
+                        <div class="slider-container">
+                            <input type="range" id="slider-ideia" min="0" max="10" step="0.5" value="5">
+                        </div>
+                    </div>
+                    
+		<div class="form-group">
+                        <label>Nota para ORGANIZAÇÃO E ESTÉTICA DO “ESTANDE” (0 a 10):</label>
+                        <input type="number" id="nota-ideia" min="0" max="10" step="0.5">
+                        <div class="slider-container">
+                            <input type="range" id="slider-ideia" min="0" max="10" step="0.5" value="5">
+                        </div>
+                    </div>
+		
+		<div class="form-group">
+                        <label>Nota para ADEQUAÇÃO DOS RECURSOS VISUAIS (CARTAZES, MAQUETES, PROTÓTIPOS) (0 a 10):</label>
+                        <input type="number" id="nota-ideia" min="0" max="10" step="0.5">
+                        <div class="slider-container">
+                            <input type="range" id="slider-ideia" min="0" max="10" step="0.5" value="5">
+                        </div>
+                    </div>
+
+		<div class="form-group">
+                        <label>Nota para OBJETIVIDADE DA APRESENTAÇÃO ORAL, SEGUINDO UMA SEQUÊNCIA LÓGICA (0 a 10):</label>
+                        <input type="number" id="nota-ideia" min="0" max="10" step="0.5">
+                        <div class="slider-container">
+                            <input type="range" id="slider-ideia" min="0" max="10" step="0.5" value="5">
+                        </div>
+                    </div>
+
+                    <button class="btn-votar" onclick="registrarVoto()">✅ Registrar Voto</button>
+                    <button class="btn-voltar" onclick="voltarModos()">◀️ Voltar</button>
+                    <div id="mensagem-voto" class="mensagem"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

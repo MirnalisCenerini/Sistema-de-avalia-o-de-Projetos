@@ -1,0 +1,567 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+header h2 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    opacity: 0.95;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+/* Tela de Login */
+.tela-login {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+}
+
+.login-box h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.mensagem-erro {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Botões de modo */
+.botoes-modo {
+    display: flex;
+    gap: 15px;
+    padding: 30px;
+    background: #f8f9fa;
+    justify-content: center;
+}
+
+.modo-btn {
+    flex: 1;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.modo-btn:first-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.modo-btn.admin {
+    background: #dc3545;
+    color: white;
+}
+
+.modo-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Área do convidado */
+.aba-convidado {
+    padding: 30px;
+}
+
+/* Botão voltar */
+.btn-voltar {
+    background: #6c757d;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.abas {
+    display: flex;
+    background: #f0f0f0;
+    border-bottom: 2px solid #ddd;
+}
+
+.aba-btn {
+    flex: 1;
+    padding: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    color: #555;
+}
+
+.aba-btn:hover {
+    background: #e0e0e0;
+}
+
+.aba-btn.active {
+    background: white;
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+}
+
+.aba {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.5s;
+}
+
+.aba.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.slider-container {
+    margin-top: 10px;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-votar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-cadastrar {
+    background: #28a745;
+    color: white;
+    width: 100%;
+}
+
+.btn-atualizar {
+    background: #17a2b8;
+    color: white;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.btn-exportar {
+    background: #28a745;
+    color: white;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.mensagem {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    display: none;
+}
+
+.mensagem.sucesso {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.mensagem.erro {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Resultados */
+.trabalho-resultado {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+}
+
+.trabalho-resultado h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.trabalho-resultado .media {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #667eea;
+    margin: 10px 0;
+}
+
+.trabalho-resultado .detalhes {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.medalha-ouro { background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); border-left-color: #ff8c00; }
+.medalha-prata { background: linear-gradient(135deg, #c0c0c0 0%, #e0e0e0 100%); border-left-color: #a0a0a0; }
+.medalha-bronze { background: linear-gradient(135deg, #cd7f32 0%, #e0a878 100%); border-left-color: #8b4513; }
+
+/* Lista de trabalhos */
+.lista-item {
+    background: #f8f9fa;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lista-item .nome-trabalho {
+    font-weight: bold;
+    color: #333;
+}
+
+.lista-item .total-votos {
+    color: #667eea;
+    font-size: 0.9em;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+    }
+    
+    .aba, .aba-convidado {
+        padding: 20px;
+    }
+    
+    .abas {
+        flex-wrap: wrap;
+    }
+    
+    .aba-btn {
+        flex: 1 1 50%;
+        font-size: 14px;
+        padding: 12px;
+    }
+    
+    header h1 {
+        font-size: 1.5em;
+    }
+    
+    .botoes-modo {
+        flex-direction: column;
+        padding: 20px;
+    }
+}
+/* Modal de senha */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-content .btn-cancelar {
+    background: #6c757d;
+}
+
+.mensagem-erro {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}
+/* Cards para gerenciamento */
+.card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+}
+
+.card h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Botões de perigo/exclusão */
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #333;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Item de trabalho com botão de excluir */
+.trabalho-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.trabalho-info {
+    flex: 1;
+}
+
+.trabalho-nome {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.trabalho-detalhes {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 5px;
+}
+
+.btn-excluir-trabalho {
+    background: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-excluir-trabalho:hover {
+    background: #c82333;
+}
+
+/* Item de voto */
+.voto-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.voto-info {
+    flex: 1;
+}
+
+.voto-avaliador {
+    font-weight: bold;
+    color: #333;
+}
+
+.voto-detalhes {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 3px;
+}
+
+.btn-excluir-voto {
+    background: #ffc107;
+    color: #333;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-excluir-voto:hover {
+    background: #e0a800;
+}
+
+/* Scroll para listas longas */
+#lista-gerenciar-trabalhos,
+#lista-todos-votos {
+    max-height: 400px;
+    overflow-y: auto;
+}
